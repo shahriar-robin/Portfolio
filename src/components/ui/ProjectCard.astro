@@ -2,7 +2,8 @@
 /**
  * Project card. The title link is stretched over the whole card, so the card
  * is one tab stop with a meaningful accessible name.
- * Phase 3 adds parallax + hover lift; Phase 4 adds `transition:name` morphs.
+ * Hover lift + tile tilt are CSS (desktop, fine pointer, motion allowed).
+ * Phase 4 adds `transition:name` morphs.
  */
 import type { CollectionEntry } from 'astro:content';
 
@@ -17,7 +18,7 @@ const Heading = headingLevel;
 const href = `/work/${project.id}/`;
 ---
 
-<article class:list={['card', `card--${tone}`]}>
+<article class:list={['card', `card--${tone}`]} data-cursor-view>
   <div class="card__top">
     <span class="card__tile" aria-hidden="true">{letter}</span>
     <span class="card__year">{year}</span>
@@ -89,6 +90,28 @@ const href = `/work/${project.id}/`;
     --card-rule: rgb(31 77 58 / 0.3);
     --tile-bg: var(--forest);
     --tile-text: var(--paper);
+  }
+
+  /* ---------- Hover lift (decorative only) ---------- */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card {
+      transition:
+        transform var(--dur-base) var(--ease-spring),
+        box-shadow var(--dur-base) var(--ease-out);
+    }
+
+    .card__tile {
+      transition: transform var(--dur-base) var(--ease-spring);
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 2px 4px rgb(20 20 20 / 0.08), 0 24px 48px rgb(20 20 20 / 0.16);
+    }
+
+    .card:hover .card__tile {
+      transform: rotate(-8deg) scale(1.06);
+    }
   }
 
   .card__top {

@@ -3,6 +3,9 @@
  * Recent projects (INST.md §5.5). Desktop: 2×2 grid. Mobile: horizontal
  * snap carousel with the next card peeking in (App Store Today style).
  * Tab order follows the cards, and the browser scrolls each into view.
+ * Desktop parallax (src/scripts/motion/parallax.ts): scroll offset on the
+ * <li>, mouse drift on the inner wrapper, hover lift on the card itself, so
+ * the three transforms never fight over one element.
  */
 import { getCollection } from 'astro:content';
 import { work } from '@/data/site';
@@ -21,8 +24,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <ul class="projects__list" role="list">
       {
         projects.map((project) => (
-          <li class="projects__item">
-            <ProjectCard project={project} />
+          <li class="projects__item" data-parallax>
+            <div class="projects__float" data-float>
+              <ProjectCard project={project} />
+            </div>
           </li>
         ))
       }
@@ -87,6 +92,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
     .projects__item {
       min-height: clamp(22rem, 18rem + 8vw, 27rem);
+    }
+
+    .projects__float {
+      height: 100%;
     }
   }
 </style>

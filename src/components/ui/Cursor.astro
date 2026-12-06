@@ -1,0 +1,81 @@
+---
+/**
+ * Custom cursor (INST.md §6.7), fine pointers only. A small trailing dot
+ * that becomes a terracotta "View" disc over project cards. The native
+ * cursor stays visible everywhere except over cards, where the disc replaces
+ * it. Driven by src/scripts/motion/cursor.ts; inert until that runs.
+ */
+---
+
+<div class="cursor" data-cursor aria-hidden="true">
+  <span class="cursor__dot"></span>
+  <span class="cursor__ring">View</span>
+</div>
+
+<style>
+  .cursor {
+    --x: -100;
+    --y: -100;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-toast);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(calc(var(--x) * 1px), calc(var(--y) * 1px), 0);
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .cursor:global(.is-active) {
+    opacity: 1;
+  }
+
+  .cursor__dot,
+  .cursor__ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    transition:
+      transform var(--dur-base) var(--ease-spring),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .cursor__dot {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: var(--ink);
+  }
+
+  .cursor__ring {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin: -44px 0 0 -44px;
+    background: var(--terracotta);
+    box-shadow: 0 0 0 2px var(--ink); /* keeps the disc visible on the terracotta card */
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  .cursor:global(.is-view) .cursor__dot {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  .cursor:global(.is-view) .cursor__ring {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Hide the native cursor over cards only while the custom one is running. */
+  :global(html.has-cursor [data-cursor-view]),
+  :global(html.has-cursor [data-cursor-view] *) {
+    cursor: none;
+  }
+</style>

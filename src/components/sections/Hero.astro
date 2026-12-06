@@ -9,6 +9,7 @@ import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import RichText from '@/components/ui/RichText.astro';
 import StatsRow from '@/components/ui/StatsRow.astro';
+import StatsCube from '@/components/ui/StatsCube.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -26,14 +27,15 @@ import StatsRow from '@/components/ui/StatsRow.astro';
       <p class="hero__intro" data-hero-fade>{hero.intro}</p>
 
       <div class="hero__actions" data-hero-fade>
-        <Button href={hero.primaryCta.href} variant="primary" size="lg">{hero.primaryCta.label}</Button>
+        <Button href={hero.primaryCta.href} variant="primary" size="lg" data-magnetic>{hero.primaryCta.label}</Button>
         <Button href={hero.secondaryCta.href} variant="secondary" size="lg" download>
           {hero.secondaryCta.label}
         </Button>
       </div>
 
-      <div class="hero__stats" data-stats data-hero-fade>
-        <StatsRow />
+      <div class="hero__stats" data-hero-fade>
+        <div class="hero__row"><StatsRow /></div>
+        <div class="hero__cube"><StatsCube /></div>
       </div>
     </div>
 
@@ -109,6 +111,22 @@ import StatsRow from '@/components/ui/StatsRow.astro';
 
   .hero__stats {
     margin-top: var(--space-2xl);
+  }
+
+  /* The cube replaces the row only on desktop with motion allowed and JS
+     running (js-motion is dropped again if motion JS never boots). */
+  .hero__cube {
+    display: none;
+  }
+
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    :global(.js-motion) .hero__cube {
+      display: block;
+    }
+
+    :global(.js-motion) .hero__row {
+      display: none;
+    }
   }
 
   /* ---------- Photo ---------- */

@@ -10,10 +10,19 @@
  *    inline script drops `js-motion` after a timeout if we never get here.
  */
 import { gsap, ScrollTrigger, MOTION_OK } from './gsap';
+
+/** Feature gates for Phase 3 effects (each also requires MOTION_OK). */
+const DESKTOP = '(min-width: 900px)';
+const TABLET_UP = '(min-width: 768px)';
+const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 import { initLenis } from './lenis';
 import { heroIntro } from './heroIntro';
 import { headingReveals } from './headingReveal';
 import { navAutoHide } from './navAutoHide';
+import { statsCube } from './cube';
+import { projectParallax } from './parallax';
+import { customCursor } from './cursor';
+import { magneticButtons } from './magnetic';
 
 const root = document.documentElement;
 const FONT_WAIT_MS = 1000;
@@ -42,5 +51,24 @@ gsap.matchMedia().add(MOTION_OK, (context) => {
     destroyLenis();
     destroyNav();
     root.classList.remove('js-motion', 'motion-ready');
+  };
+});
+
+// ---------- Phase 3: signature motion ----------
+const mm = gsap.matchMedia();
+
+// Stats cube: desktop only (mobile and reduced motion keep the plain row).
+mm.add(`${MOTION_OK} and ${DESKTOP}`, () => statsCube());
+
+// Card parallax: tablet/desktop with a mouse.
+mm.add(`${MOTION_OK} and ${TABLET_UP} and ${FINE_POINTER}`, () => projectParallax());
+
+// Cursor + magnetic buttons: any size, mouse only.
+mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => {
+  const destroyCursor = customCursor();
+  const destroyMagnetic = magneticButtons();
+  return () => {
+    destroyCursor();
+    destroyMagnetic();
   };
 });

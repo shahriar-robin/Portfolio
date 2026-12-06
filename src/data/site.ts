@@ -50,12 +50,26 @@ export const hero = {
   },
 } as const;
 
-/** Hero stats. Phase 3 turns these into the faces of the CSS 3D cube. */
+/** Hero stats: the plain row (mobile, reduced motion, no JS). */
 export const stats = [
   { value: '20+', label: 'apps shipped' },
   { value: '6 yrs', label: 'writing Swift' },
   { value: "MS '26", label: 'Eng. Management' },
 ] as const;
+
+export type CubeTone = 'ink' | 'terracotta' | 'paper' | 'eucalyptus';
+
+/**
+ * Faces of the desktop 3D stats cube, in rotation order. Tones alternate so
+ * terracotta and eucalyptus are never adjacent faces.
+ */
+export const cubeFaces: ReadonlyArray<{ value: string; label: string; tone: CubeTone }> = [
+  { ...stats[0], tone: 'ink' },
+  { ...stats[1], tone: 'terracotta' },
+  { ...stats[2], tone: 'paper' },
+  // TODO: replace with a real App Store number (average rating or total downloads).
+  { value: '★', label: 'App Store', tone: 'eucalyptus' },
+];
 
 export const skills = [
   'SwiftUI',

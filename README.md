@@ -43,7 +43,7 @@ Component styles are scoped inside each `.astro` file. Colors, type, spacing and
 - [x] Headshot (`src/assets/img/robin.jpg`, backdrop recolored to terracotta)
 - [ ] CV → `public/cv.pdf`
 - [ ] Game name and link → `src/content/projects/mini-web-game.md`
-- [ ] App Store stat (rating or downloads) for the 4th cube face (Phase 3)
+- [ ] App Store stat (rating or downloads) for the 4th cube face → `cubeFaces` in `src/data/site.ts`
 - [ ] GitHub, LinkedIn and App Store URLs → `socials` in `src/data/site.ts`
 - [ ] Production domain → `site` in `astro.config.mjs`
 - [ ] Choose Vercel or Netlify for deploys
@@ -51,8 +51,8 @@ Component styles are scoped inside each `.astro` file. Colors, type, spacing and
 ## Build phases
 
 1. ~~Static site~~
-2. ~~Core motion (Lenis, hero SplitText, heading reveals, marquees, nav hide/show)~~ ← current
-3. Signature motion (stats cube, card parallax, cursor, magnetic buttons)
+2. ~~Core motion (Lenis, hero SplitText, heading reveals, marquees, nav hide/show)~~
+3. ~~Signature motion (stats cube, card parallax, cursor, magnetic buttons)~~ ← current
 4. Case studies + view-transition morph
 5. Contact physics
 6. Polish (Lighthouse, axe, OG image, cross-browser)
