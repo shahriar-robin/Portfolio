@@ -1,0 +1,22 @@
+---
+/**
+ * Gives each project's morphing card surface its tone colour. View-transition
+ * pseudo-elements only inherit from <html>, so the colour can't come from the
+ * card's CSS; we generate one rule per project from the content collection.
+ */
+import { getProjects } from '@/lib/projects';
+import type { ProjectTone } from '@/content.config';
+
+const toneVar: Record<ProjectTone, string> = {
+  terracotta: 'var(--terracotta)',
+  ink: 'var(--ink)',
+  sand: 'var(--sand)',
+  eucalyptus: 'var(--eucalyptus)',
+};
+
+const css = (await getProjects())
+  .map((p) => `::view-transition-group(project-${p.id}-card){background:${toneVar[p.data.tone]}}`)
+  .join('');
+---
+
+<style is:inline set:html={css}></style>

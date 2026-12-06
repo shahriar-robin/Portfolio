@@ -1,0 +1,46 @@
+/*
+ * Surface tones shared by project cards and case-study heroes (INST.md §3).
+ * Apply `.tone-<name>` and read the --tone-* variables. Every text pair is
+ * checked against WCAG AA; ratios noted inline.
+ */
+.tone-terracotta,
+.tone-ink,
+.tone-sand,
+.tone-eucalyptus {
+  --tone-bg: var(--paper);
+  --tone-text: var(--ink);
+  --tone-soft: var(--muted);
+  --tone-rule: rgb(20 20 20 / 0.2);
+  --tile-bg: var(--ink);
+  --tile-text: var(--paper);
+  --tone-focus: var(--ink); /* focus ring that stays visible on this surface */
+}
+
+.tone-terracotta {
+  --tone-bg: var(--terracotta);
+  --tone-text: var(--ink); /* 4.57:1 */
+  --tone-soft: var(--ink);
+  --tile-text: var(--terracotta); /* 4.57:1, large */
+}
+
+.tone-ink {
+  --tone-bg: var(--ink);
+  --tone-text: var(--paper); /* 17.09:1 */
+  --tone-soft: rgb(250 246 238 / 0.78);
+  --tone-rule: rgb(250 246 238 / 0.25);
+  --tile-bg: var(--terracotta);
+  --tile-text: var(--ink);
+  --tone-focus: var(--paper);
+}
+
+.tone-sand {
+  --tone-bg: var(--sand);
+  --tone-soft: var(--muted); /* 5.31:1 */
+}
+
+.tone-eucalyptus {
+  --tone-bg: var(--eucalyptus);
+  --tone-soft: var(--forest); /* 5.06:1 */
+  --tone-rule: rgb(31 77 58 / 0.3);
+  --tile-bg: var(--forest);
+}

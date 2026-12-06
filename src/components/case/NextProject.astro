@@ -1,0 +1,101 @@
+---
+/**
+ * "Next project" link. Its tile and title carry the next project's
+ * transition names, so following it morphs straight into that hero.
+ */
+import type { Project } from '@/lib/projects';
+import { projectTransition } from '@/lib/transitions';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { letter, title, tagline, tone } = project.data;
+---
+
+<nav class="next" aria-label="Next project">
+  <div class="container">
+    <a class:list={['next__link', `tone-${tone}`]} href={`/work/${project.id}/`} style={projectTransition(project.id, 'card')}>
+      <span class="next__label">Next project</span>
+      <span class="next__row">
+        <span class="next__tile" aria-hidden="true" style={projectTransition(project.id, 'tile')}>{letter}</span>
+        <span class="next__title" style={projectTransition(project.id, 'title')}>{title}</span>
+      </span>
+      <span class="next__tagline">{tagline}</span>
+      <span class="next__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</nav>
+
+<style>
+  .next {
+    padding-block: var(--space-2xl) var(--space-section);
+  }
+
+  .next__link {
+    position: relative;
+    display: grid;
+    gap: var(--space-sm);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--tone-bg);
+    color: var(--tone-text);
+    text-decoration: none;
+  }
+
+  .next__link:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .next__label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tone-soft);
+  }
+
+  .next__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .next__tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    background: var(--tile-bg);
+    color: var(--tile-text);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+
+  .next__title {
+    width: fit-content;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-h2-sm);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .next__tagline {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: var(--text-lg);
+  }
+
+  .next__arrow {
+    position: absolute;
+    top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    right: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    font-size: var(--text-xl);
+  }
+
+</style>

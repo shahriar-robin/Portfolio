@@ -1,0 +1,74 @@
+/*
+ * Cross-document view transitions (INST.md §6.4): native browser feature,
+ * no client router. A project card's surface, tile and title share
+ * view-transition names with the case-study hero (src/lib/transitions.ts),
+ * so they morph between pages, including on Back. Browsers without support
+ * simply load the page.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+/* Named parts morph with the iOS-like spring (~600ms). */
+::view-transition-group(*) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+/*
+ * Card surface → hero surface: the box grows, painted in the project's tone
+ * (per-project rule from ProjectTransitionStyles.astro), while its contents
+ * keep their natural size (no stretched text) and are clipped by the box.
+ * The old card's contents fade out fast; the hero's fade in as it settles.
+ */
+::view-transition-group(*.project-card) {
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}
+
+::view-transition-old(*.project-card),
+::view-transition-new(*.project-card) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(*.project-card) {
+  animation: vt-fade-out 180ms var(--ease-out) both;
+}
+
+::view-transition-new(*.project-card) {
+  animation: vt-fade-in 300ms 150ms var(--ease-out) both;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The rest of the page just crossfades, quickly. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Keep the nav steady across pages instead of fading it. */
+[data-nav] {
+  view-transition-name: site-nav;
+}
+
+/* Reduced motion: no morphs, just a normal page load. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

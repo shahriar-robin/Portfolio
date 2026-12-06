@@ -7,12 +7,12 @@
  * <li>, mouse drift on the inner wrapper, hover lift on the card itself, so
  * the three transforms never fight over one element.
  */
-import { getCollection } from 'astro:content';
 import { work } from '@/data/site';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import ProjectCard from '@/components/ui/ProjectCard.astro';
+import { getProjects } from '@/lib/projects';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = await getProjects();
 ---
 
 <section id="work" class="section projects" aria-labelledby="work-title">

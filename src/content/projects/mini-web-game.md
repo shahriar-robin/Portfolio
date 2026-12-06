@@ -7,7 +7,13 @@ subtitle: Browser game
 tagline: "[Game name, playable in the browser]"
 tags: [Web, Plays on any device]
 tone: eucalyptus
+role: Game design, web development
+problem: "[The idea: what the game is and why you built it.]"
+built:
+  - "[Browser game that plays on any device]"
+  - "[Touch and keyboard controls]"
+result: "[The outcome: plays, shares or what you learned.]"
 draft: true
 ---
 
-<!-- TODO: game name + link, then the Phase 4 case study. -->
+<!-- Optional: extra case-study notes in Markdown render under "What I built". -->

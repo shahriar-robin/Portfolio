@@ -1,0 +1,54 @@
+---
+/**
+ * Names only the card being opened (or returned to) for the cross-document
+ * view transition, so the other cards fade with the page instead of floating
+ * above it. Case-study heroes carry static names (src/lib/transitions.ts);
+ * home-page cards get theirs here, just in time, and lose them afterwards.
+ *
+ * Inline and in <head> on purpose: `pagereveal` fires before first render,
+ * before deferred module scripts run. Card parts are marked with
+ * data-vt-card="<slug>" and data-vt-part="card|tile|title".
+ */
+---
+
+<script is:inline>
+  (function () {
+    if (!('onpagereveal' in window)) return;
+
+    function slugOf(url) {
+      if (!url) return null;
+      var m = new URL(url, location.href).pathname.match(/^\/work\/([^/]+)\/?$/);
+      return m ? m[1] : null;
+    }
+
+    function nameCard(slug, on) {
+      var parts = document.querySelectorAll('[data-vt-card="' + slug + '"] [data-vt-part], [data-vt-card="' + slug + '"][data-vt-part]');
+      parts.forEach(function (el) {
+        var part = el.getAttribute('data-vt-part');
+        el.style.viewTransitionName = on ? 'project-' + slug + '-' + part : '';
+        el.style.viewTransitionClass = on ? 'project-' + part : '';
+      });
+      return parts.length > 0;
+    }
+
+    function during(transition, slug) {
+      if (slug && nameCard(slug, true)) {
+        transition.finished.finally(function () {
+          nameCard(slug, false);
+        });
+      }
+    }
+
+    // Leaving this page: name the card for the case study we're opening.
+    window.addEventListener('pageswap', function (e) {
+      if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+      during(e.viewTransition, slugOf(e.activation.entry.url));
+    });
+
+    // Arriving on this page: name the card for the case study we came from.
+    window.addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+      during(e.viewTransition, slugOf(navigation.activation.from.url));
+    });
+  })();
+</script>

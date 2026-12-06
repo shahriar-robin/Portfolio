@@ -5,8 +5,12 @@
 import '@/styles/fonts.css';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
+import '@/styles/tones.css';
+import '@/styles/transitions.css';
 import { site } from '@/data/site';
 import Cursor from '@/components/ui/Cursor.astro';
+import ProjectTransitionStyles from '@/components/ui/ProjectTransitionStyles.astro';
+import ViewTransitionNames from '@/components/ui/ViewTransitionNames.astro';
 
 interface Props {
   title?: string;
@@ -50,6 +54,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       })();
     </script>
 
+    <ProjectTransitionStyles />
+    <ViewTransitionNames />
     <slot name="head" />
   </head>
   <body>

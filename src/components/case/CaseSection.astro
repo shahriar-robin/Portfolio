@@ -1,0 +1,72 @@
+---
+/**
+ * Numbered case-study section ("01 The problem"). The H2 uses the shared
+ * line-reveal hook.
+ */
+interface Props {
+  number: string;
+  title: string;
+  id: string;
+}
+
+const { number, title, id } = Astro.props;
+---
+
+<section class="case-section" aria-labelledby={id}>
+  <div class="container case-section__inner">
+    <header class="case-section__head">
+      <span class="case-section__number" aria-hidden="true">{number}</span>
+      <h2 id={id} class="case-section__title" data-reveal-heading>{title}</h2>
+    </header>
+    <div class="case-section__body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .case-section {
+    padding-block: var(--space-3xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .case-section:first-of-type {
+    border-top: 0;
+  }
+
+  .case-section__inner {
+    display: grid;
+    gap: var(--space-lg) var(--space-3xl);
+  }
+
+  @media (min-width: 900px) {
+    .case-section__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    }
+  }
+
+  .case-section__number {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--eucalyptus);
+    color: var(--forest);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .case-section__title {
+    margin-top: var(--space-md);
+    font-size: var(--text-h2-sm);
+  }
+
+  .case-section__body {
+    max-width: 44rem;
+    color: var(--color-text-muted);
+  }
+
+  .case-section__body :global(p + p),
+  .case-section__body :global(* + ul) {
+    margin-top: var(--space-md);
+  }
+</style>
