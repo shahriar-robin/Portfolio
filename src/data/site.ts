@@ -4,6 +4,8 @@
  * Items marked TODO are placeholders the owner will replace.
  */
 
+import robinPhoto from '@/assets/img/robin.jpg';
+
 /** A run of text where `{ em }` parts render in the Fraunces italic accent. */
 export type RichText = ReadonlyArray<string | { em: string }>;
 
@@ -42,11 +44,9 @@ export const hero = {
   secondaryCta: { label: 'Download CV', href: site.cvUrl },
   nowBuilding: { label: 'Now building', value: 'Video Splitter + AI' },
   photo: {
-    // TODO: replace with the owner's headshot at public/img/robin.jpg (and update src).
-    src: '/img/robin-placeholder.svg',
+    // Backdrop recolored from yellow to terracotta (#C95F48) to match the palette.
+    src: robinPhoto,
     alt: 'Portrait of Shahriar Alam Robin',
-    width: 560,
-    height: 640,
   },
 } as const;
 

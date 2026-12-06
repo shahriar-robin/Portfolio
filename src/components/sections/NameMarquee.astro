@@ -9,7 +9,7 @@ import Marquee from '@/components/ui/Marquee.astro';
 const items = Array.from({ length: 3 }, () => marquee.text);
 ---
 
-<Marquee class="name-marquee" items={items} separator={marquee.separator} direction="left" />
+<Marquee class="name-marquee" items={items} separator={marquee.separator} direction="left" duration={45} />
 
 <style>
   :global(.name-marquee) {

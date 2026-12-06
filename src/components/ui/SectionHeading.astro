@@ -1,7 +1,7 @@
 ---
 /**
- * Section H2 with optional intro. Phase 2 hooks the line-reveal onto
- * `.section-heading__title`.
+ * Section H2 with optional intro. `data-reveal-heading` opts it into the
+ * line reveal (src/scripts/motion/headingReveal.ts).
  */
 import type { RichText as RichTextType } from '@/data/site';
 import RichText from './RichText.astro';
@@ -20,7 +20,7 @@ const text = typeof title === 'string' ? [title] : title;
 ---
 
 <header class:list={['section-heading', `section-heading--${layout}`, className]}>
-  <h2 id={id} class:list={['section-heading__title', `section-heading__title--${size}`]}>
+  <h2 id={id} class:list={['section-heading__title', `section-heading__title--${size}`]} data-reveal-heading>
     <RichText text={text} />
   </h2>
   {intro && <p class="section-heading__intro">{intro}</p>}

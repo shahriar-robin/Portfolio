@@ -1,8 +1,9 @@
 ---
 /**
  * Hero (INST.md §5.3). One H1 per page lives here.
- * Phase 2 adds the SplitText intro; Phase 3 enhances the stats into the cube.
+ * The SplitText intro (Phase 2) hooks onto data-hero-*; Phase 3 enhances the stats into the cube.
  */
+import { Picture } from 'astro:assets';
 import { hero } from '@/data/site';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
@@ -22,29 +23,30 @@ import StatsRow from '@/components/ui/StatsRow.astro';
         <RichText text={hero.headline} accentClass="hero__accent" />
       </h1>
 
-      <p class="hero__intro">{hero.intro}</p>
+      <p class="hero__intro" data-hero-fade>{hero.intro}</p>
 
-      <div class="hero__actions">
+      <div class="hero__actions" data-hero-fade>
         <Button href={hero.primaryCta.href} variant="primary" size="lg">{hero.primaryCta.label}</Button>
         <Button href={hero.secondaryCta.href} variant="secondary" size="lg" download>
           {hero.secondaryCta.label}
         </Button>
       </div>
 
-      <div class="hero__stats" data-stats>
+      <div class="hero__stats" data-stats data-hero-fade>
         <StatsRow />
       </div>
     </div>
 
     <figure class="hero__media">
-      <img
+      <Picture
         class="hero__photo"
         src={hero.photo.src}
         alt={hero.photo.alt}
-        width={hero.photo.width}
-        height={hero.photo.height}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 960, 1254]}
+        sizes="(min-width: 900px) min(30rem, 38vw), min(30rem, 90vw)"
+        loading="eager"
         fetchpriority="high"
-        decoding="async"
       />
       <figcaption class="hero__now">
         <span class="hero__now-label">{hero.nowBuilding.label}</span>
@@ -117,10 +119,11 @@ import StatsRow from '@/components/ui/StatsRow.astro';
     margin-inline: auto;
   }
 
-  .hero__photo {
+  .hero__media :global(.hero__photo) {
     width: 100%;
     aspect-ratio: 7 / 8;
     object-fit: cover;
+    object-position: 50% 30%;
     border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
     background: var(--sand);
   }

@@ -1,7 +1,7 @@
 ---
 /**
  * Small pill label. `eucalyptus` is the status tone (forest text, 5.06:1);
- * `outline` is the neutral tone. `dot` adds a status dot (pulses from Phase 2).
+ * `outline` is the neutral tone. `dot` adds a pulsing status dot (static under reduced motion).
  */
 interface Props {
   tone?: 'eucalyptus' | 'outline';
@@ -42,9 +42,32 @@ const { tone = 'outline', dot = false, class: className } = Astro.props;
   }
 
   .badge__dot {
+    position: relative;
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
     background: var(--forest);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .badge__dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: badge-pulse 2s var(--ease-out) infinite;
+    }
+  }
+
+  @keyframes badge-pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
   }
 </style>

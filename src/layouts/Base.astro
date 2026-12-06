@@ -33,6 +33,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <!-- TODO (Phase 6): og:image 1200×630 -->
 
+    <!--
+      Motion gate (see src/scripts/motion/index.ts). Runs before first paint so
+      hero content can start hidden without a flash. If motion JS never boots,
+      the class is removed again so content is never stuck invisible.
+    -->
+    <script is:inline>
+      (function () {
+        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+        var root = document.documentElement;
+        root.classList.add('js-motion');
+        setTimeout(function () {
+          if (!root.classList.contains('motion-ready')) root.classList.remove('js-motion');
+        }, 2500);
+      })();
+    </script>
+
     <slot name="head" />
   </head>
   <body>
@@ -42,6 +58,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <slot name="after-main" />
+
+    <script>
+      import '@/scripts/motion/index';
+    </script>
   </body>
 </html>
 

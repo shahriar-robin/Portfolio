@@ -21,9 +21,40 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth; /* replaced by Lenis in Phase 2 */
+  html:not(.lenis) {
+    scroll-behavior: smooth; /* only when Lenis isn't running */
   }
+}
+
+/* ---------- Lenis (from lenis/dist/lenis.css) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- Motion gate (see src/scripts/motion/index.ts) ---------- */
+/* Hero content waits for the intro only while motion JS is booting. */
+.js-motion:not(.motion-ready) [data-hero-title],
+.js-motion:not(.motion-ready) [data-hero-fade] {
+  opacity: 0;
+}
+
+/* SplitText line masks: room for descenders (g, p, y) so they aren't clipped. */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 body {

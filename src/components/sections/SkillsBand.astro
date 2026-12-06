@@ -1,14 +1,14 @@
 ---
 /**
  * Skills band (INST.md §5.4): eucalyptus surface, forest text.
- * Phase 2 animates it opposite to the name marquee.
+ * Scrolls slowly, opposite to the name marquee.
  */
 import { skills } from '@/data/site';
 import Marquee from '@/components/ui/Marquee.astro';
 ---
 
 <div class="skills">
-  <Marquee class="skills__marquee" items={skills} separator="●" direction="right" label="Skills" />
+  <Marquee class="skills__marquee" items={skills} separator="●" direction="right" duration={60} repeat={2} label="Skills" />
 </div>
 
 <style>

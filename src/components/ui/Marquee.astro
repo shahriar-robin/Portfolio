@@ -1,8 +1,9 @@
 ---
 /**
- * Full-bleed marquee track. Phase 1 renders it static; Phase 2 adds the
- * CSS-only infinite scroll (the duplicated, aria-hidden copy makes the loop
- * seamless). Screen readers get the content once via the visible first copy.
+ * Full-bleed, CSS-only infinite marquee. The track holds two identical
+ * groups and slides by -50%, so the loop is seamless. The second group is
+ * aria-hidden, so screen readers get the content once.
+ * Pauses on hover; does not move at all under reduced motion.
  */
 import type { HTMLAttributes } from 'astro/types';
 
@@ -11,23 +12,29 @@ interface Props {
   separator: string;
   /** Scroll direction once animated. */
   direction?: 'left' | 'right';
+  /** Seconds per full loop. */
+  duration?: number;
+  /** Repeat items inside each group so one group is wider than wide screens. */
+  repeat?: number;
   /** Accessible name. Omit for purely decorative marquees (hidden from AT). */
   label?: string;
   class?: string;
 }
 
-const { items, separator, direction = 'left', label, class: className } = Astro.props;
+const { items, separator, direction = 'left', duration = 40, repeat = 1, label, class: className } = Astro.props;
+const groupItems = Array.from({ length: repeat }, () => items).flat();
 const a11y: HTMLAttributes<'div'> = label ? { role: 'region', 'aria-label': label } : { 'aria-hidden': 'true' };
 const copies = [0, 1];
 ---
 
-<div class:list={['marquee', className]} data-direction={direction} {...a11y}>
+<div class:list={['marquee', className]} data-direction={direction} style={`--marquee-duration: ${duration}s`} {...a11y}>
   <div class="marquee__track">
     {
       copies.map((copy) => (
         <ul class="marquee__group" role="list" aria-hidden={copy > 0 ? 'true' : undefined}>
-          {items.map((item) => (
-            <li class="marquee__item">
+          {groupItems.map((item, i) => (
+            // Repeats beyond the first set are hidden from AT too.
+            <li class="marquee__item" aria-hidden={copy === 0 && i >= items.length ? 'true' : undefined}>
               <span>{item}</span>
               <span class="marquee__sep" aria-hidden="true">
                 {separator}
@@ -49,6 +56,29 @@ const copies = [0, 1];
   .marquee__track {
     display: flex;
     width: max-content;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track {
+      animation: marquee var(--marquee-duration, 40s) linear infinite;
+    }
+
+    .marquee[data-direction='right'] .marquee__track {
+      animation-direction: reverse;
+    }
+
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
   }
 
   .marquee__group {

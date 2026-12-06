@@ -2,7 +2,7 @@
 /**
  * Sticky site nav. Desktop: inline links. Mobile: full-screen menu built on
  * the native Popover API (works without JS; Esc and light-dismiss built in).
- * Phase 2 adds hide-on-scroll-down / show-on-scroll-up.
+ * Hide-on-scroll-down / show-on-scroll-up: src/scripts/motion/navAutoHide.ts.
  */
 import { nav, site } from '@/data/site';
 import Badge from '@/components/ui/Badge.astro';
@@ -80,6 +80,11 @@ import Button from '@/components/ui/Button.astro';
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid transparent;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav:global(.is-hidden) {
+    transform: translateY(-100%);
   }
 
   .nav__inner {
