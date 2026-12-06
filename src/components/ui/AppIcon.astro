@@ -1,0 +1,78 @@
+---
+/**
+ * One decorative app-icon tile (contact physics). Hidden from AT.
+ */
+import { glyphs, type AppIcon } from '@/data/appIcons';
+
+interface Props {
+  icon: AppIcon;
+  class?: string;
+}
+
+const { icon, class: className } = Astro.props;
+---
+
+<span class:list={['app-icon', `app-icon--${icon.tone}`, className]} aria-hidden="true" data-physics-icon>
+  {
+    'glyph' in icon ? (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d={glyphs[icon.glyph]} />
+      </svg>
+    ) : (
+      <span class="app-icon__letter">{icon.letter}</span>
+    )
+  }
+</span>
+
+<style>
+  .app-icon {
+    --icon-bg: var(--paper);
+    --icon-fg: var(--terracotta-strong);
+
+    display: grid;
+    place-items: center;
+    width: var(--icon-size, 4rem);
+    height: var(--icon-size, 4rem);
+    border-radius: 22.5%; /* iOS-like squircle-ish corner */
+    background: var(--icon-bg);
+    color: var(--icon-fg);
+    box-shadow:
+      0 1px 2px rgb(20 20 20 / 0.18),
+      0 8px 18px rgb(20 20 20 / 0.18);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .app-icon svg {
+    width: 52%;
+    height: 52%;
+  }
+
+  .app-icon__letter {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: calc(var(--icon-size, 4rem) * 0.42);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .app-icon--ink {
+    --icon-bg: var(--ink);
+    --icon-fg: var(--terracotta);
+  }
+
+  .app-icon--eucalyptus {
+    --icon-bg: var(--eucalyptus);
+    --icon-fg: var(--forest);
+  }
+
+  .app-icon--sand {
+    --icon-bg: var(--sand);
+    --icon-fg: var(--ink);
+  }
+
+  .app-icon--forest {
+    --icon-bg: var(--forest);
+    --icon-fg: var(--eucalyptus);
+  }
+</style>

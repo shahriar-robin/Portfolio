@@ -3,15 +3,22 @@
  * Contact (INST.md §5.8): terracotta surface, paper headline (large text
  * only, 3.74:1), ink for everything smaller (4.57:1).
  * The copy button needs JS, so it stays hidden until the script reveals it;
- * the mailto link always works. Phase 5 adds the app-icon physics layer.
+ * the mailto link always works.
+ * Behind the content sits the app-icon playground (static pile, or physics
+ * when motion is allowed). The headline and email row are marked as
+ * obstacles; the content layer passes the pointer through everywhere else
+ * so icons in the empty space stay draggable.
  */
 import { contact, site } from '@/data/site';
 import RichText from '@/components/ui/RichText.astro';
+import ContactPlayground from '@/components/sections/ContactPlayground.astro';
 ---
 
-<section id="contact" class="contact" aria-labelledby="contact-title">
+<section id="contact" class="contact" aria-labelledby="contact-title" data-physics>
+  <ContactPlayground />
+
   <div class="container contact__inner">
-    <h2 id="contact-title" class="contact__title" data-reveal-heading>
+    <h2 id="contact-title" class="contact__title" data-reveal-heading data-physics-obstacle>
       {
         contact.titleLines.map((line) => (
           <span class="contact__line">
@@ -21,7 +28,7 @@ import RichText from '@/components/ui/RichText.astro';
       }
     </h2>
 
-    <div class="contact__email-row">
+    <div class="contact__email-row" data-physics-obstacle>
       <a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a>
       <button
         class="contact__copy"
@@ -46,12 +53,25 @@ import RichText from '@/components/ui/RichText.astro';
 <style>
   .contact {
     position: relative;
+    isolation: isolate;
     background: var(--terracotta);
     color: var(--ink);
   }
 
+  /* Content sits above the icon layer but lets the pointer through, except
+     on the headline and email row themselves. The bottom padding is the
+     floor the icons pile up on. */
   .contact__inner {
-    padding-block: var(--space-section) var(--space-3xl);
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-section) clamp(9.5rem, 7rem + 9vw, 15rem);
+    pointer-events: none;
+  }
+
+  .contact__title,
+  .contact__email-row {
+    width: fit-content; /* tight obstacle boxes, so icons can fall beside them */
+    pointer-events: auto;
   }
 
   .contact__inner :focus-visible {

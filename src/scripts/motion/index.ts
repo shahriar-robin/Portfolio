@@ -23,6 +23,7 @@ import { statsCube } from './cube';
 import { projectParallax } from './parallax';
 import { customCursor } from './cursor';
 import { magneticButtons } from './magnetic';
+import { contactPhysics } from './physics';
 
 const root = document.documentElement;
 const FONT_WAIT_MS = 1000;
@@ -72,3 +73,7 @@ mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => {
     destroyMagnetic();
   };
 });
+
+// ---------- Phase 5: contact physics (Matter.js, lazy-loaded) ----------
+// Reduced motion never reaches this, so those visitors keep the static pile.
+mm.add(MOTION_OK, () => contactPhysics());

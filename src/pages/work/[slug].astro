@@ -86,14 +86,17 @@ const screens = media.length ? media : [{ src: undefined, alt: '', caption: unde
       <div class="container">
         <h2 id="screens-title" class="screens__title" data-reveal-heading>Screens</h2>
       </div>
-      <div class="screens__rail" role="list">
-        {
-          screens.map((s) => (
-            <div role="listitem">
-              <IPhoneFrame image={s.src} alt={s.alt} caption={s.caption} tone={tone} />
-            </div>
-          ))
-        }
+      <!-- Focusable so keyboard users can scroll the rail with arrow keys on small screens. -->
+      <div class="screens__rail" role="region" aria-label="Screenshots, scrolls sideways" tabindex="0">
+        <ul class="screens__list" role="list">
+          {
+            screens.map((s) => (
+              <li>
+                <IPhoneFrame image={s.src} alt={s.alt} caption={s.caption} tone={tone} />
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
   </article>
@@ -184,23 +187,35 @@ const screens = media.length ? media : [{ src: undefined, alt: '', caption: unde
   }
 
   .screens__rail {
-    display: flex;
-    gap: var(--space-xl);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding: 0.25rem var(--gutter) var(--space-md);
     scroll-padding-inline: var(--gutter);
   }
 
-  .screens__rail > * {
+  .screens__rail:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .screens__list {
+    display: flex;
+    gap: var(--space-xl);
+    width: max-content;
+    padding: 0.25rem var(--gutter) var(--space-md);
+  }
+
+  .screens__list > li {
     scroll-snap-align: start;
   }
 
   @media (min-width: 900px) {
     .screens__rail {
+      overflow: visible;
+    }
+
+    .screens__list {
       flex-wrap: wrap;
       justify-content: center;
-      overflow: visible;
+      width: auto;
     }
   }
 </style>

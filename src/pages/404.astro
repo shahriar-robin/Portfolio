@@ -1,0 +1,50 @@
+---
+/** Not-found page, in the site's own style. */
+import Base from '@/layouts/Base.astro';
+import Nav from '@/components/layout/Nav.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+---
+
+<Base title={`Page not found — ${site.name}`} description="This page doesn't exist.">
+  <Nav slot="before-main" />
+
+  <section class="container notfound" aria-labelledby="notfound-title">
+    <p class="notfound__code">404</p>
+    <h1 id="notfound-title" class="notfound__title">This page took a <em class="accent">day off.</em></h1>
+    <p class="notfound__text">The link may be old or mistyped. The work, services and contact details are all on the home page.</p>
+    <Button href="/" variant="primary" size="lg">Back to home</Button>
+  </section>
+
+  <Footer slot="after-main" />
+</Base>
+
+<style>
+  .notfound {
+    padding-block: var(--space-section);
+  }
+
+  .notfound__code {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-xl);
+    color: var(--terracotta-strong);
+  }
+
+  .notfound__title {
+    max-width: 14ch;
+    margin-top: var(--space-sm);
+    font-size: var(--text-h2);
+  }
+
+  .notfound__title .accent {
+    color: var(--terracotta);
+  }
+
+  .notfound__text {
+    max-width: 36rem;
+    margin-block: var(--space-lg) var(--space-xl);
+    color: var(--color-text-muted);
+  }
+</style>

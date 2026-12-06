@@ -9,9 +9,24 @@ import Projects from '@/components/sections/Projects.astro';
 import Services from '@/components/sections/Services.astro';
 import About from '@/components/sections/About.astro';
 import Contact from '@/components/sections/Contact.astro';
+import { getImage } from 'astro:assets';
+import { hero } from '@/data/site';
+import { HERO_PHOTO_SIZES, HERO_PHOTO_WIDTHS } from '@/components/sections/Hero.astro';
+
+// Preload the LCP-candidate headshot with the same AVIF candidates <Picture> uses.
+const heroPreload = await getImage({ src: hero.photo.src, format: 'avif', widths: [...HERO_PHOTO_WIDTHS] });
 ---
 
 <Base>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={heroPreload.srcSet.attribute}
+    imagesizes={HERO_PHOTO_SIZES}
+    fetchpriority="high"
+  />
   <Fragment slot="before-main">
     <NameMarquee />
     <Nav />

@@ -10,6 +10,10 @@ import Button from '@/components/ui/Button.astro';
 import RichText from '@/components/ui/RichText.astro';
 import StatsRow from '@/components/ui/StatsRow.astro';
 import StatsCube from '@/components/ui/StatsCube.astro';
+
+/** Shared with the <link rel="preload"> in pages/index.astro. */
+export const HERO_PHOTO_WIDTHS = [400, 640, 960, 1254] as const;
+export const HERO_PHOTO_SIZES = '(min-width: 900px) min(30rem, 38vw), min(30rem, 90vw)';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -45,8 +49,8 @@ import StatsCube from '@/components/ui/StatsCube.astro';
         src={hero.photo.src}
         alt={hero.photo.alt}
         formats={['avif', 'webp']}
-        widths={[400, 640, 960, 1254]}
-        sizes="(min-width: 900px) min(30rem, 38vw), min(30rem, 90vw)"
+        widths={[...HERO_PHOTO_WIDTHS]}
+        sizes={HERO_PHOTO_SIZES}
         loading="eager"
         fetchpriority="high"
       />

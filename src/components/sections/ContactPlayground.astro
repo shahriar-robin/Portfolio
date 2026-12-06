@@ -1,0 +1,94 @@
+---
+/**
+ * App-icon layer behind the contact content (INST.md §6.6).
+ * Default (no JS, reduced motion): the icons sit in a tidy static pile in the
+ * bottom-right corner. With motion allowed, src/scripts/motion/physics.ts
+ * lazy-loads Matter.js, adds `is-physics`, and drops them in.
+ * The layer itself ignores the pointer, so the page scrolls normally; only
+ * the icons are draggable once physics is running.
+ */
+import { appIcons } from '@/data/appIcons';
+import AppIcon from '@/components/ui/AppIcon.astro';
+---
+
+<div class="playground" data-physics-layer aria-hidden="true">
+  <div class="playground__pile">
+    {appIcons.map((icon) => <AppIcon icon={icon} />)}
+  </div>
+</div>
+
+<style>
+  .playground {
+    --icon-size: 3rem;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    .playground {
+      --icon-size: 4rem;
+    }
+  }
+
+  /* ---------- Static pile ---------- */
+  .playground__pile {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    max-width: calc(var(--icon-size) * 6 + 2rem);
+  }
+
+  /* Small screens get the first 8 icons. */
+  @media (max-width: 639px) {
+    .playground__pile > :global(:nth-child(n + 9)) {
+      display: none;
+    }
+  }
+
+  .playground__pile > :global(:nth-child(3n + 1)) {
+    rotate: -7deg;
+  }
+
+  .playground__pile > :global(:nth-child(3n + 2)) {
+    rotate: 5deg;
+  }
+
+  .playground__pile > :global(:nth-child(4n)) {
+    rotate: -2deg;
+    translate: 0 4px;
+  }
+
+  /* ---------- Physics mode (set by physics.ts) ---------- */
+  .playground:global(.is-physics) .playground__pile {
+    inset: 0;
+    max-width: none;
+  }
+
+  .playground:global(.is-physics) :global(.app-icon) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    rotate: none;
+    translate: none;
+    visibility: hidden; /* until its body enters the world */
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none; /* dragging an icon must not scroll the page */
+    will-change: transform;
+  }
+
+  .playground:global(.is-physics) :global(.app-icon.is-live) {
+    visibility: visible;
+  }
+
+  .playground:global(.is-physics) :global(.app-icon.is-grabbed) {
+    cursor: grabbing;
+  }
+</style>

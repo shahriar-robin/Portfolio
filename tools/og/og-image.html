@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  Open Graph image template (1200×630). Regenerate public/og.png with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+    --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png tools/og/og-image.html
+  (run from the project root after npm install, so the fonts resolve).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; src: url('../../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2'); }
+      @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; src: url('../../node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2'); }
+      @font-face { font-family: 'Instrument Sans'; font-weight: 600; src: url('../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2'); }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center;
+        padding: 64px 72px; background: #C95F48; color: #141414;
+        font-family: 'Instrument Sans', sans-serif;
+      }
+      .mark { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 40px; letter-spacing: -0.04em; }
+      .name { margin-top: 40px; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 76px; line-height: 0.95; letter-spacing: -0.04em; color: #FAF6EE; }
+      .line { margin-top: 28px; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; }
+      .line em { font-family: 'Fraunces'; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+      .meta { margin-top: 32px; display: flex; gap: 14px; font-size: 22px; font-weight: 600; }
+      .pill { padding: 8px 18px; border-radius: 999px; background: #9FC5A8; color: #1F4D3A; }
+      .pill--ink { background: #141414; color: #FAF6EE; }
+      .photo { width: 380px; height: 470px; object-fit: cover; object-position: 50% 30%;
+        border-radius: 999px 999px 28px 28px; box-shadow: 0 0 0 8px #FAF6EE; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="mark">robin.</div>
+      <div class="name">Shahriar<br />Alam Robin</div>
+      <div class="line">I build iOS apps people <em>keep</em> opening.</div>
+      <div class="meta"><span class="pill pill--ink">iOS Engineer</span><span class="pill">Beaumont, TX</span></div>
+    </div>
+    <img class="photo" src="../../src/assets/img/robin.jpg" alt="" />
+  </body>
+</html>
