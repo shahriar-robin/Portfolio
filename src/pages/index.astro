@@ -1,0 +1,28 @@
+---
+import Base from '@/layouts/Base.astro';
+import Nav from '@/components/layout/Nav.astro';
+import Footer from '@/components/layout/Footer.astro';
+import NameMarquee from '@/components/sections/NameMarquee.astro';
+import Hero from '@/components/sections/Hero.astro';
+import SkillsBand from '@/components/sections/SkillsBand.astro';
+import Projects from '@/components/sections/Projects.astro';
+import Services from '@/components/sections/Services.astro';
+import About from '@/components/sections/About.astro';
+import Contact from '@/components/sections/Contact.astro';
+---
+
+<Base>
+  <Fragment slot="before-main">
+    <NameMarquee />
+    <Nav />
+  </Fragment>
+
+  <Hero />
+  <SkillsBand />
+  <Projects />
+  <Services />
+  <About />
+  <Contact />
+
+  <Footer slot="after-main" />
+</Base>

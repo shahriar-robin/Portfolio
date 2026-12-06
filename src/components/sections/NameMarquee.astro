@@ -1,0 +1,29 @@
+---
+/**
+ * Full-bleed name marquee at the very top (INST.md §5.1). Decorative: the
+ * name is already in the title, hero copy and footer, so it is hidden from AT.
+ */
+import { marquee } from '@/data/site';
+import Marquee from '@/components/ui/Marquee.astro';
+
+const items = Array.from({ length: 3 }, () => marquee.text);
+---
+
+<Marquee class="name-marquee" items={items} separator={marquee.separator} direction="left" />
+
+<style>
+  :global(.name-marquee) {
+    padding-block: 0.1em 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-marquee);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-display);
+    color: var(--terracotta); /* decorative, very large */
+  }
+
+  :global(.name-marquee .marquee__sep) {
+    font-size: 0.55em;
+    padding-inline: 0.4em;
+  }
+</style>

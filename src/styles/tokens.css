@@ -1,0 +1,91 @@
+/*
+ * Design tokens — single source of truth for color, type, space and motion.
+ * See INST.md §3. Contrast ratios are measured (WCAG 2.x) and noted inline.
+ */
+
+:root {
+  /* ---------- Brand ---------- */
+  --terracotta: #c95f48;        /* primary brand. On paper 3.74:1 → large text / fills only */
+  --terracotta-strong: #a9442f; /* links + small text on paper 5.48:1 */
+  --eucalyptus: #9fc5a8;        /* secondary brand, surface only */
+  --forest: #1f4d3a;            /* text on eucalyptus 5.06:1 */
+
+  /* ---------- Neutrals ---------- */
+  --paper: #faf6ee; /* page background */
+  --ink: #141414;   /* body text, 17.09:1 on paper */
+  --muted: #5b5750; /* secondary text, 6.66:1 on paper, 5.31:1 on sand — FAILS on eucalyptus */
+  --line: #e4ddd0;  /* hairlines */
+  --sand: #e9dcc6;  /* 4th card tone */
+
+  /* ---------- Semantic ---------- */
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-link: var(--terracotta-strong);
+  --color-focus: var(--terracotta-strong);
+  --color-selection: var(--eucalyptus);
+
+  /* ---------- Type families ---------- */
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-accent: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---------- Fluid type scale (320px → 1440px) ---------- */
+  --text-xs: 0.8125rem;                                  /* 13 */
+  --text-sm: 0.9375rem;                                  /* 15 */
+  --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); /* 17 → 20 */
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);     /* 20 → 24 */
+  --text-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);         /* 24 → 32 */
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);   /* 22 → 28 */
+  --text-h2-sm: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);  /* 36 → 56 */
+  --text-h2: clamp(2.5rem, 1.6rem + 3.75vw, 4.5rem);     /* 40 → 72 */
+  --text-hero: clamp(2.125rem, 0.9rem + 6.1vw, 6.25rem); /* 34 → 100 */
+  --text-contact: clamp(2.75rem, 1rem + 7.5vw, 7.5rem);  /* 44 → 120 */
+  --text-marquee: clamp(3.5rem, 1.5rem + 10vw, 10rem);   /* 56 → 160 */
+
+  --leading-tight: 0.95;
+  --leading-snug: 1.15;
+  --leading-body: 1.55;
+  --tracking-display: -0.04em;
+
+  /* ---------- Space ---------- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+
+  --gutter: clamp(1.25rem, 0.5rem + 4vw, 5rem); /* 20 → 80, matches Figma margins */
+  --container-max: 80rem;                       /* 1280 content width at 1440 */
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(20 20 20 / 0.06), 0 8px 24px rgb(20 20 20 / 0.06);
+
+  /* ---------- Motion (used from Phase 2) ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: var(--ease-out); /* fallback where linear() is unsupported */
+  --dur-fast: 200ms;
+  --dur-base: 450ms;
+  --dur-slow: 900ms;
+
+  /* ---------- Layers ---------- */
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-skip: 100;
+  --z-toast: 110;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.36 9%, 0.93 22%, 1.06 30%, 1.02 40%, 1); /* iOS-like settle */
+  }
+}

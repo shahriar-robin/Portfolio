@@ -1,0 +1,70 @@
+---
+/**
+ * Full-bleed marquee track. Phase 1 renders it static; Phase 2 adds the
+ * CSS-only infinite scroll (the duplicated, aria-hidden copy makes the loop
+ * seamless). Screen readers get the content once via the visible first copy.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+  items: readonly string[];
+  separator: string;
+  /** Scroll direction once animated. */
+  direction?: 'left' | 'right';
+  /** Accessible name. Omit for purely decorative marquees (hidden from AT). */
+  label?: string;
+  class?: string;
+}
+
+const { items, separator, direction = 'left', label, class: className } = Astro.props;
+const a11y: HTMLAttributes<'div'> = label ? { role: 'region', 'aria-label': label } : { 'aria-hidden': 'true' };
+const copies = [0, 1];
+---
+
+<div class:list={['marquee', className]} data-direction={direction} {...a11y}>
+  <div class="marquee__track">
+    {
+      copies.map((copy) => (
+        <ul class="marquee__group" role="list" aria-hidden={copy > 0 ? 'true' : undefined}>
+          {items.map((item) => (
+            <li class="marquee__item">
+              <span>{item}</span>
+              <span class="marquee__sep" aria-hidden="true">
+                {separator}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee__group {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .marquee__sep {
+    display: inline-block;
+    padding-inline: 0.35em;
+  }
+</style>

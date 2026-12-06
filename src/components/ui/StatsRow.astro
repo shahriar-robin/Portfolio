@@ -1,0 +1,46 @@
+---
+/**
+ * Plain stats row. This is the no-JS / mobile / reduced-motion presentation;
+ * Phase 3 progressively enhances it into the 3D cube on desktop.
+ */
+import { stats } from '@/data/site';
+---
+
+<dl class="stats">
+  {
+    stats.map((stat) => (
+      <div class="stats__item">
+        <dt class="stats__label">{stat.label}</dt>
+        <dd class="stats__value">{stat.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg) clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+
+  .stats__item {
+    display: flex;
+    flex-direction: column-reverse; /* value visually above label, label first in DOM for a11y order of dt/dd */
+  }
+
+  .stats__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stats__label {
+    margin-top: 0.35rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+</style>

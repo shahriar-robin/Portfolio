@@ -1,0 +1,55 @@
+---
+/**
+ * Section H2 with optional intro. Phase 2 hooks the line-reveal onto
+ * `.section-heading__title`.
+ */
+import type { RichText as RichTextType } from '@/data/site';
+import RichText from './RichText.astro';
+
+interface Props {
+  id?: string;
+  title: RichTextType | string;
+  intro?: string;
+  size?: 'lg' | 'md';
+  layout?: 'stacked' | 'split';
+  class?: string;
+}
+
+const { id, title, intro, size = 'lg', layout = 'stacked', class: className } = Astro.props;
+const text = typeof title === 'string' ? [title] : title;
+---
+
+<header class:list={['section-heading', `section-heading--${layout}`, className]}>
+  <h2 id={id} class:list={['section-heading__title', `section-heading__title--${size}`]}>
+    <RichText text={text} />
+  </h2>
+  {intro && <p class="section-heading__intro">{intro}</p>}
+</header>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: var(--space-md) var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  @media (min-width: 768px) {
+    .section-heading--split {
+      grid-template-columns: 1fr minmax(16rem, 26rem);
+      align-items: end;
+    }
+  }
+
+  .section-heading__title--lg {
+    font-size: var(--text-h2);
+  }
+
+  .section-heading__title--md {
+    font-size: var(--text-h2-sm);
+  }
+
+  .section-heading__intro {
+    color: var(--color-text-muted);
+    max-width: 34rem;
+  }
+</style>

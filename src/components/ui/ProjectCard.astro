@@ -1,0 +1,181 @@
+---
+/**
+ * Project card. The title link is stretched over the whole card, so the card
+ * is one tab stop with a meaningful accessible name.
+ * Phase 3 adds parallax + hover lift; Phase 4 adds `transition:name` morphs.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 'h3' | 'h2';
+}
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const { letter, year, title, subtitle, tagline, tags, tone } = project.data;
+const Heading = headingLevel;
+const href = `/work/${project.id}/`;
+---
+
+<article class:list={['card', `card--${tone}`]}>
+  <div class="card__top">
+    <span class="card__tile" aria-hidden="true">{letter}</span>
+    <span class="card__year">{year}</span>
+  </div>
+
+  <Heading class="card__title">
+    <a class="card__link" href={href}>{title}</a>
+  </Heading>
+  <p class="card__subtitle">{subtitle}</p>
+
+  <div class="card__bottom">
+    <p class="card__tagline">{tagline}</p>
+    <ul class="card__tags" role="list" aria-label="Tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .card {
+    --card-bg: var(--paper);
+    --card-text: var(--ink);
+    --card-soft: var(--muted);
+    --card-rule: rgb(20 20 20 / 0.2);
+    --tile-bg: var(--ink);
+    --tile-text: var(--paper);
+    --card-focus: var(--ink);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-height: 100%;
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    color: var(--card-text);
+  }
+
+  /* Tone palettes — every text pair checked against WCAG AA. */
+  .card--terracotta {
+    --card-bg: var(--terracotta);
+    --card-text: var(--ink); /* 4.57:1 */
+    --card-soft: var(--ink);
+    --tile-bg: var(--ink);
+    --tile-text: var(--terracotta); /* 4.57:1, large */
+  }
+
+  .card--ink {
+    --card-bg: var(--ink);
+    --card-text: var(--paper); /* 17.09:1 */
+    --card-soft: rgb(250 246 238 / 0.78);
+    --card-rule: rgb(250 246 238 / 0.25);
+    --tile-bg: var(--terracotta);
+    --tile-text: var(--ink);
+    --card-focus: var(--paper);
+  }
+
+  .card--sand {
+    --card-bg: var(--sand);
+    --card-text: var(--ink); /* 13.61:1 */
+    --card-soft: var(--muted); /* 5.31:1 */
+  }
+
+  .card--eucalyptus {
+    --card-bg: var(--eucalyptus);
+    --card-text: var(--ink); /* 9.67:1 */
+    --card-soft: var(--forest); /* 5.06:1 */
+    --card-rule: rgb(31 77 58 / 0.3);
+    --tile-bg: var(--forest);
+    --tile-text: var(--paper);
+  }
+
+  .card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+  }
+
+  .card__tile {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    background: var(--tile-bg);
+    color: var(--tile-text);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .card__year {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--card-soft);
+  }
+
+  .card__title {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+  }
+
+  .card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Stretch the link over the whole card. */
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .card__link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.card__link:focus-visible) {
+    outline: 2px solid var(--card-focus);
+    outline-offset: 3px;
+  }
+
+  .card__subtitle {
+    font-size: var(--text-sm);
+    color: var(--card-soft);
+  }
+
+  .card__bottom {
+    margin-top: auto;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--card-rule);
+  }
+
+  .card__tagline {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: var(--text-lg);
+    line-height: 1.25;
+    margin-bottom: var(--space-sm);
+  }
+
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--card-soft);
+  }
+
+  .card__tags li + li::before {
+    content: '·';
+    margin-right: 0.5em;
+  }
+</style>

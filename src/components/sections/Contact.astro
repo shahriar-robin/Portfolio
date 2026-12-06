@@ -1,0 +1,125 @@
+---
+/**
+ * Contact (INST.md §5.8): terracotta surface, paper headline (large text
+ * only, 3.74:1), ink for everything smaller (4.57:1).
+ * The copy button needs JS, so it stays hidden until the script reveals it;
+ * the mailto link always works. Phase 5 adds the app-icon physics layer.
+ */
+import { contact, site } from '@/data/site';
+import RichText from '@/components/ui/RichText.astro';
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="container contact__inner">
+    <h2 id="contact-title" class="contact__title">
+      {
+        contact.titleLines.map((line) => (
+          <span class="contact__line">
+            <RichText text={line} accentClass="contact__accent" />
+          </span>
+        ))
+      }
+    </h2>
+
+    <div class="contact__email-row">
+      <a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a>
+      <button
+        class="contact__copy"
+        type="button"
+        data-copy-email={site.email}
+        data-copied-label={contact.copiedLabel}
+        hidden
+      >
+        {contact.copyLabel}
+      </button>
+    </div>
+  </div>
+
+  <p class="contact__toast" role="status" aria-live="polite" data-copy-toast></p>
+</section>
+
+<script>
+  import { initCopyEmail } from '@/scripts/copy-email';
+  initCopyEmail();
+</script>
+
+<style>
+  .contact {
+    position: relative;
+    background: var(--terracotta);
+    color: var(--ink);
+  }
+
+  .contact__inner {
+    padding-block: var(--space-section) var(--space-3xl);
+  }
+
+  .contact__inner :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .contact__line {
+    display: block;
+  }
+
+  .contact__title {
+    font-size: var(--text-contact);
+    line-height: 0.92;
+    color: var(--paper);
+  }
+
+  :global(.contact__accent) {
+    color: var(--ink);
+  }
+
+  .contact__email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-lg);
+    margin-top: var(--space-2xl);
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.0625rem, 0.6rem + 2.3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 2px;
+  }
+
+  .contact__copy {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .contact__copy:hover {
+    background: var(--ink);
+    color: var(--terracotta);
+  }
+
+  .contact__toast {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-xl);
+    z-index: var(--z-toast);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transform: translateX(-50%);
+  }
+
+  .contact__toast:empty {
+    display: none;
+  }
+</style>

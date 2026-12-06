@@ -1,0 +1,78 @@
+---
+/**
+ * Link styled as a button. `primary` = terracotta fill with ink text
+ * (4.57:1); `secondary` = outlined; `dark` = ink fill for use on light tones.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'dark';
+  size?: 'md' | 'lg';
+}
+
+const { href, variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
+---
+
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} {...rest}>
+  <slot />
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.625rem 1.375rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid transparent;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn--lg {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+    font-size: 1rem;
+  }
+
+  .btn--primary {
+    background: var(--terracotta);
+    color: var(--ink);
+  }
+
+  .btn--primary:hover {
+    background: color-mix(in srgb, var(--terracotta) 88%, var(--ink));
+  }
+
+  /* Terracotta-strong ring disappears on terracotta, so use ink here. */
+  .btn--primary:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .btn--secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .btn--secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn--dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn--dark:hover {
+    background: color-mix(in srgb, var(--ink) 85%, var(--paper));
+  }
+</style>

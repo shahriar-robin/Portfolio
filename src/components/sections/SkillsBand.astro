@@ -1,0 +1,32 @@
+---
+/**
+ * Skills band (INST.md §5.4): eucalyptus surface, forest text.
+ * Phase 2 animates it opposite to the name marquee.
+ */
+import { skills } from '@/data/site';
+import Marquee from '@/components/ui/Marquee.astro';
+---
+
+<div class="skills">
+  <Marquee class="skills__marquee" items={skills} separator="●" direction="right" label="Skills" />
+</div>
+
+<style>
+  .skills {
+    background: var(--eucalyptus);
+    color: var(--forest); /* 5.06:1 */
+    padding-block: clamp(0.9rem, 0.6rem + 1vw, 1.4rem);
+  }
+
+  :global(.skills__marquee) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    letter-spacing: -0.02em;
+  }
+
+  :global(.skills__marquee .marquee__sep) {
+    font-size: 0.45em;
+    padding-inline: 1.4em;
+  }
+</style>

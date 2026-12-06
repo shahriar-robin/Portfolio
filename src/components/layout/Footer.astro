@@ -1,0 +1,55 @@
+---
+/**
+ * Site footer. Sits on the terracotta contact surface, so all text is ink
+ * (4.57:1) and the focus ring switches to ink.
+ */
+import { footer, socials } from '@/data/site';
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>{footer.copyright}</p>
+    <ul role="list" class="footer__links">
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href}>{s.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--terracotta);
+    color: var(--ink);
+    font-size: var(--text-sm);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xl);
+    border-top: 1px solid rgb(20 20 20 / 0.25);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+
+  .footer a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .footer a:focus-visible {
+    outline-color: var(--ink);
+  }
+</style>

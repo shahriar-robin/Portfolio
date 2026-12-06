@@ -1,0 +1,92 @@
+---
+/**
+ * Recent projects (INST.md §5.5). Desktop: 2×2 grid. Mobile: horizontal
+ * snap carousel with the next card peeking in (App Store Today style).
+ * Tab order follows the cards, and the browser scrolls each into view.
+ */
+import { getCollection } from 'astro:content';
+import { work } from '@/data/site';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="work" class="section projects" aria-labelledby="work-title">
+  <div class="container">
+    <SectionHeading id="work-title" title={work.title} intro={work.intro} layout="split" />
+  </div>
+
+  <div class="container projects__viewport">
+    <ul class="projects__list" role="list">
+      {
+        projects.map((project) => (
+          <li class="projects__item">
+            <ProjectCard project={project} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <p class="container projects__hint" aria-hidden="true">Swipe →</p>
+</section>
+
+<style>
+  .projects__list {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .projects__hint {
+    display: none;
+  }
+
+  /* ---------- Mobile carousel ---------- */
+  @media (max-width: 767px) {
+    .projects__viewport {
+      padding-inline: 0;
+    }
+
+    .projects__list {
+      grid-auto-flow: column;
+      grid-auto-columns: 84%;
+      gap: var(--space-md);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      padding-inline: var(--gutter);
+      padding-block: 4px 1rem; /* room for the focus ring */
+      scrollbar-width: none;
+    }
+
+    .projects__list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .projects__item {
+      scroll-snap-align: start;
+    }
+
+    .projects__hint {
+      display: block;
+      margin-top: var(--space-sm);
+      text-align: right;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+  }
+
+  /* ---------- Tablet / desktop grid ---------- */
+  @media (min-width: 768px) {
+    .projects__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects__item {
+      min-height: clamp(22rem, 18rem + 8vw, 27rem);
+    }
+  }
+</style>

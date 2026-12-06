@@ -1,0 +1,10 @@
+/*
+ * Self-hosted fonts via @fontsource (font-display: swap is built in).
+ * Only the weights INST.md §3 calls for are loaded, latin subset only.
+ */
+@import '@fontsource/bricolage-grotesque/latin-700.css';
+@import '@fontsource/bricolage-grotesque/latin-800.css';
+@import '@fontsource/fraunces/latin-400-italic.css';
+@import '@fontsource/instrument-sans/latin-400.css';
+@import '@fontsource/instrument-sans/latin-500.css';
+@import '@fontsource/instrument-sans/latin-600.css';

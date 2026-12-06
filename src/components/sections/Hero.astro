@@ -1,0 +1,157 @@
+---
+/**
+ * Hero (INST.md §5.3). One H1 per page lives here.
+ * Phase 2 adds the SplitText intro; Phase 3 enhances the stats into the cube.
+ */
+import { hero } from '@/data/site';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import RichText from '@/components/ui/RichText.astro';
+import StatsRow from '@/components/ui/StatsRow.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">
+        <Badge tone="outline">{hero.eyebrow.role}</Badge>
+        <span>{hero.eyebrow.location}</span>
+      </p>
+
+      <h1 id="hero-title" class="hero__title" data-hero-title>
+        <RichText text={hero.headline} accentClass="hero__accent" />
+      </h1>
+
+      <p class="hero__intro">{hero.intro}</p>
+
+      <div class="hero__actions">
+        <Button href={hero.primaryCta.href} variant="primary" size="lg">{hero.primaryCta.label}</Button>
+        <Button href={hero.secondaryCta.href} variant="secondary" size="lg" download>
+          {hero.secondaryCta.label}
+        </Button>
+      </div>
+
+      <div class="hero__stats" data-stats>
+        <StatsRow />
+      </div>
+    </div>
+
+    <figure class="hero__media">
+      <img
+        class="hero__photo"
+        src={hero.photo.src}
+        alt={hero.photo.alt}
+        width={hero.photo.width}
+        height={hero.photo.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption class="hero__now">
+        <span class="hero__now-label">{hero.nowBuilding.label}</span>
+        <span class="hero__now-value">{hero.nowBuilding.value}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--space-section);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(2rem, 1rem + 4vw, 6rem);
+    }
+  }
+
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .hero__title {
+    max-width: 15ch;
+    font-size: var(--text-hero);
+    line-height: 0.95;
+    text-wrap: initial; /* balance can push to 4 lines on small phones */
+  }
+
+  :global(.hero__accent) {
+    color: var(--terracotta); /* large text only: 3.74:1 */
+  }
+
+  .hero__intro {
+    max-width: 34rem;
+    margin-top: var(--space-lg);
+    color: var(--color-text-muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+  }
+
+  .hero__stats {
+    margin-top: var(--space-2xl);
+  }
+
+  /* ---------- Photo ---------- */
+  .hero__media {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .hero__photo {
+    width: 100%;
+    aspect-ratio: 7 / 8;
+    object-fit: cover;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    background: var(--sand);
+  }
+
+  .hero__now {
+    position: absolute;
+    left: clamp(-1.5rem, -2vw, -0.5rem);
+    bottom: 12%;
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--eucalyptus);
+    color: var(--forest);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-width: 899px) {
+    .hero__now {
+      left: var(--space-md);
+    }
+  }
+
+  .hero__now-label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+
+  .hero__now-value {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+</style>

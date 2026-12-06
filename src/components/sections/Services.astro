@@ -1,0 +1,67 @@
+---
+/** What I do (INST.md §5.6). Number chips use the eucalyptus status tone. */
+import { services } from '@/data/site';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<section id="services" class="section services" aria-labelledby="services-title">
+  <div class="container">
+    <SectionHeading id="services-title" title={services.title} size="md" />
+
+    <ol class="services__list" role="list">
+      {
+        services.items.map((item) => (
+          <li class="services__item">
+            <span class="services__chip" aria-hidden="true">
+              {item.number}
+            </span>
+            <h3 class="services__title">{item.title}</h3>
+            <p class="services__body">{item.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services {
+    border-top: 1px solid var(--line);
+  }
+
+  .services__list {
+    display: grid;
+    gap: var(--space-2xl) var(--space-xl);
+  }
+
+  @media (min-width: 768px) {
+    .services__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .services__chip {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--eucalyptus);
+    color: var(--forest);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .services__title {
+    margin-top: var(--space-md);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.02em;
+  }
+
+  .services__body {
+    margin-top: var(--space-sm);
+    max-width: 24rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

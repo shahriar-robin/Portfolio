@@ -1,0 +1,16 @@
+---
+/**
+ * Renders a RichText run: plain strings as text, `{ em }` parts in the
+ * Fraunces italic accent. Optional `accentClass` adds a color modifier.
+ */
+import type { RichText } from '@/data/site';
+
+interface Props {
+  text: RichText;
+  accentClass?: string;
+}
+
+const { text, accentClass } = Astro.props;
+---
+
+{text.map((part) => (typeof part === 'string' ? part : <em class:list={['accent', accentClass]}>{part.em}</em>))}
