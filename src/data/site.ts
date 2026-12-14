@@ -5,6 +5,9 @@
  */
 
 import robinPhoto from '@/assets/img/robin.jpg';
+import robinCutout from '@/assets/img/robin-cutout-full.png';
+import robinStroke from '@/assets/img/robin-stroke-full.png';
+import robinEdge from '@/assets/img/robin-edge-full.png';
 
 /** A run of text where `{ em }` parts render in the Fraunces italic accent. */
 export type RichText = ReadonlyArray<string | { em: string }>;
@@ -44,8 +47,13 @@ export const hero = {
   secondaryCta: { label: 'Download CV', href: site.cvUrl },
   nowBuilding: { label: 'Now building', value: 'Video Splitter + AI' },
   photo: {
-    // Backdrop recolored from yellow to terracotta (#C95F48) to match the palette.
-    src: robinPhoto,
+    // Original headshot, backdrop recolored to terracotta (#C95F48). The intro's
+    // opening "plate" state reproduces it from the cut-out on a terracotta plate.
+    original: robinPhoto,
+    // Sticker layers: 1254px square transparent PNGs, all aligned to one frame.
+    cutout: robinCutout, // the subject
+    stroke: robinStroke, // white silhouette ~13px larger, behind the cut-out
+    edge: robinEdge, // thin outline ring, mask for the intro light sweep
     alt: 'Portrait of Shahriar Alam Robin',
   },
 } as const;

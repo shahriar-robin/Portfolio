@@ -7,6 +7,7 @@
   /* ---------- Brand ---------- */
   --terracotta: #c95f48;        /* primary brand. On paper 3.74:1 → large text / fills only */
   --terracotta-strong: #a9442f; /* links + small text on paper 5.48:1 */
+  --terracotta-tint: #f2cfc4;   /* light tint, surface only */
   --eucalyptus: #9fc5a8;        /* secondary brand, surface only */
   --forest: #1f4d3a;            /* text on eucalyptus 5.06:1 */
 
@@ -24,6 +25,8 @@
   --color-link: var(--terracotta-strong);
   --color-focus: var(--terracotta-strong);
   --color-selection: var(--eucalyptus);
+  --color-photo-card: var(--terracotta-tint); /* hero sticker card */
+  --color-photo-plate: var(--terracotta);     /* hero intro "photo" plate (matches robin.jpg backdrop) */
 
   /* ---------- Type families ---------- */
   --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
